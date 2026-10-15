@@ -6,7 +6,14 @@
         <atom:link href="https://ra9.github.io/feed.xml" rel="self" type="application/rss+xml" />
         <description>Essays and notes on software, teaching, and building a life on your own terms.</description>
         <language>en</language>
-        <lastBuildDate>Fri, 09 Oct 2026 08:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 15 Oct 2026 08:00:00 GMT</lastBuildDate>
+        <item>
+            <title>Lose Yourself: The Courage to Risk Everything</title>
+            <link>https://ra9.github.io/blog/lose-yourself.html</link>
+            <guid isPermaLink="true">https://ra9.github.io/blog/lose-yourself.html</guid>
+            <pubDate>Thu, 15 Oct 2026 08:00:00 GMT</pubDate>
+            <description>What Eminem's Lose Yourself teaches about risk, failure, and taking a chance on yourself.</description>
+        </item>
         <item>
             <title>The Pain of Unequal Love: When You Give Your Best and Receive the Bare Minimum</title>
             <link>https://ra9.github.io/blog/the-pain-of-unequal-love.html</link>
