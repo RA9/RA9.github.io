@@ -1,0 +1,435 @@
+/* ============================================
+   Essay pages: light editorial theme (Direction A)
+   Warm paper, serif type, rust accent. Load after styles.css and
+   figures.css on pages whose body has class "essay-page".
+   The animated figures keep their dark panel and colour language.
+   ============================================ */
+
+.essay-page {
+	--paper: #f6f1e7;
+	--paper-2: #ede5d6;
+	--ink: #1f1b16;
+	--ink-2: #463e35;
+	--ink-muted: #6b6155;
+	--rule: #d9cfbd;
+	--rust: #b0421c;
+	--rust-ink: #fbf6ee;
+	--rust-soft: #eccfb9;
+	--header-bg: rgba(246, 241, 231, 0.92);
+
+	--color-bg: var(--paper);
+	--color-surface: var(--paper-2);
+	--color-text: var(--ink-2);
+	--color-muted: var(--ink-muted);
+	--color-heading: var(--ink);
+	--color-accent: var(--rust);
+	--color-border: var(--rule);
+	--slate-200: var(--ink);
+	--slate-300: var(--ink);
+	--slate-400: var(--ink-2);
+	--slate-500: var(--ink-muted);
+	--slate-700: var(--rule);
+
+	--font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+	--font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+	--font-ui: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-mono: var(--font-ui);
+
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	.essay-page {
+		--paper: #1a1713;
+		--paper-2: #221e19;
+		--ink: #f1e9dc;
+		--ink-2: #d4c9b8;
+		--ink-muted: #a89d8d;
+		--rule: #3a332b;
+		--rust: #e8875e;
+		--rust-ink: #1a1713;
+		--rust-soft: #5a3524;
+		--header-bg: rgba(26, 23, 19, 0.92);
+		color-scheme: dark;
+	}
+}
+
+.essay-page ::selection {
+	background-color: var(--rust-soft);
+	color: var(--ink);
+}
+
+/* --- Site chrome on paper --- */
+.essay-page .site-header {
+	background: var(--header-bg);
+	font-family: var(--font-ui);
+}
+
+.essay-page .site-footer,
+.essay-page .backlink,
+.essay-page .series,
+.essay-page .link-arrow {
+	font-family: var(--font-ui);
+}
+
+.essay-page .site-brand__mark {
+	color: var(--rust-ink);
+	background: var(--rust);
+}
+
+.essay-page .site-brand__copy strong {
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.essay-page .site-nav .site-nav__cta:hover {
+	background: rgba(176, 66, 28, 0.08);
+}
+
+.essay-page .site-footer {
+	background-color: var(--paper-2);
+	background-image: none;
+}
+
+.essay-page .site-footer__mark {
+	font-weight: 500;
+}
+
+.essay-page .link-arrow:hover {
+	color: var(--ink);
+}
+
+/* --- Head: centred, serif, with a byline --- */
+.essay-page .article {
+	padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.essay-page .article .container {
+	max-width: 1180px;
+}
+
+.essay-page .article__head {
+	max-width: 780px;
+	margin-inline: auto;
+	text-align: center;
+}
+
+.essay-page .post-meta {
+	justify-content: center;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+}
+
+.essay-page .article__title {
+	max-width: 18ch;
+	margin: var(--sp-5) auto var(--sp-6);
+	font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+	font-weight: 400;
+	line-height: 1.06;
+	letter-spacing: -0.02em;
+	font-variation-settings: "opsz" 144;
+}
+
+.essay-page .article__lede {
+	max-width: 32em;
+	margin-inline: auto;
+	font-family: var(--font-body);
+	font-size: clamp(1.1875rem, 2vw, 1.375rem);
+	font-style: italic;
+	line-height: 1.55;
+	color: var(--ink-2);
+}
+
+.byline {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--sp-3);
+	margin-top: var(--sp-8);
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
+	line-height: 1.4;
+	text-align: left;
+	color: var(--color-muted);
+}
+
+.byline img {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: center 22%;
+}
+
+.byline strong {
+	display: block;
+	font-weight: 600;
+	color: var(--ink);
+}
+
+.essay-page .series {
+	max-width: 560px;
+	margin: var(--sp-8) auto 0;
+	text-align: left;
+}
+
+.essay-page .series__parts li {
+	border-top-color: var(--rule);
+}
+
+.essay-page .series__parts li[aria-current] {
+	border-color: var(--rust);
+	color: var(--ink);
+}
+
+/* --- Reading column, with the contents rail on wide screens --- */
+.essay-page .article__layout {
+	grid-template-columns: minmax(0, 1fr);
+	margin-top: clamp(2rem, 5vw, 3.5rem);
+	padding-top: clamp(2rem, 5vw, 3rem);
+}
+
+.essay-page .prose {
+	width: 100%;
+	max-width: 680px;
+	margin-inline: auto;
+	font-family: var(--font-body);
+	font-size: 1.1875rem;
+	line-height: 1.7;
+	color: var(--ink-2);
+}
+
+@media (min-width: 1100px) {
+	.essay-page .article__layout {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr);
+		column-gap: clamp(1.5rem, 4vw, 3.5rem);
+	}
+
+	.essay-page .article__layout > .prose {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	.essay-page .article__layout > .toc {
+		grid-column: 3;
+		grid-row: 1;
+		justify-self: start;
+		width: 100%;
+		max-width: 230px;
+	}
+}
+
+.essay-page .prose p {
+	margin-bottom: 1.15em;
+}
+
+.essay-page .prose h2 {
+	font-size: clamp(1.75rem, 3.4vw, 2.375rem);
+	font-weight: 500;
+	line-height: 1.12;
+	letter-spacing: -0.015em;
+	margin-bottom: var(--sp-5);
+	font-variation-settings: "opsz" 144;
+}
+
+.essay-page .prose h2::before {
+	font-family: var(--font-ui);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+}
+
+.essay-page .prose section + section {
+	margin-top: 3.25rem;
+}
+
+/* Drop cap on the opening paragraph */
+.essay-page .prose > p:first-of-type::first-letter,
+.essay-page .prose > section:first-of-type > p:first-of-type::first-letter {
+	float: left;
+	padding: 0.08em 0.1em 0 0;
+	font-family: var(--font-heading);
+	font-size: 4.4em;
+	line-height: 0.8;
+	color: var(--rust);
+	font-variation-settings: "opsz" 144;
+}
+
+.essay-page .prose strong {
+	color: var(--ink);
+}
+
+.essay-page .prose a:not([class]) {
+	color: var(--ink);
+	text-decoration: underline;
+	text-decoration-color: var(--rust);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+}
+
+.essay-page .prose a:not([class]):hover {
+	color: var(--rust);
+}
+
+.essay-page .prose blockquote {
+	padding: 0.25rem 0 0.25rem 1.5rem;
+	border-left: 3px solid var(--rust);
+	font-family: var(--font-heading);
+	font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+	font-style: italic;
+	line-height: 1.45;
+	color: var(--ink);
+}
+
+/* --- Contents rail --- */
+.essay-page .toc {
+	font-family: var(--font-ui);
+}
+
+.essay-page .toc summary {
+	font-family: var(--font-ui);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	color: var(--rust);
+}
+
+.essay-page .toc a.is-active {
+	color: var(--ink);
+	border-color: var(--rust);
+}
+
+/* --- End of essay --- */
+.essay-page .article__end {
+	border-top-color: var(--ink);
+	font-family: var(--font-ui);
+}
+
+.essay-page .next-essay {
+	padding: var(--sp-6) 0;
+	border: 0;
+	border-block: 1px solid var(--rule);
+	background: none;
+}
+
+.essay-page .next-essay:hover {
+	transform: none;
+	border-color: var(--rule);
+	background: none;
+}
+
+.essay-page .next-essay__label {
+	font-family: var(--font-ui);
+	font-weight: 600;
+	color: var(--rust);
+}
+
+.essay-page .next-essay strong {
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.015em;
+	color: var(--ink);
+}
+
+.essay-page .next-essay:hover strong {
+	color: var(--rust);
+}
+
+.essay-page .next-essay small {
+	font-family: var(--font-ui);
+}
+
+.essay-page .next-essay > i {
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border: 1px solid var(--ink);
+	border-radius: 50%;
+	color: var(--ink);
+	transition:
+		background var(--dur-fast) ease,
+		color var(--dur-fast) ease;
+}
+
+.essay-page .next-essay:hover > i {
+	transform: none;
+	background: var(--ink);
+	color: var(--paper);
+}
+
+/* --- Interactive figures: dark panels set into the page --- */
+.essay-page .viz {
+	--color-heading: #e2e8f0;
+	--color-text: #94a3b8;
+	--color-muted: #7d8b9f;
+	--color-accent: #818cf8;
+	--color-border: rgba(226, 232, 240, 0.1);
+	--slate-200: #e2e8f0;
+	--slate-300: #cbd5e1;
+	--slate-400: #94a3b8;
+	--slate-500: #64748b;
+	--slate-700: #334155;
+	--font-heading: "Space Grotesk", -apple-system, sans-serif;
+	--font-body: "Inter", -apple-system, sans-serif;
+	--font-mono: "JetBrains Mono", monospace;
+	color-scheme: dark;
+	border: 0;
+	border-radius: 14px;
+	background: #0b1120;
+	box-shadow: 0 24px 48px -28px rgba(31, 27, 22, 0.55);
+	font-family: var(--font-body);
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--color-text);
+}
+
+.essay-page .viz strong {
+	color: var(--color-heading);
+}
+
+@media (min-width: 760px) {
+	.essay-page .viz {
+		margin-inline: calc(-1 * clamp(0px, 5vw, 64px));
+	}
+}
+
+@media (max-width: 599px) {
+	.essay-page .viz {
+		border-radius: 0;
+	}
+}
+
+/* Darker problem/fix colours where they sit on paper */
+.essay-page .viz-key {
+	--viz-rose: #be123c;
+	--viz-green: #047857;
+	border-color: var(--rule);
+	font-family: var(--font-ui);
+}
+
+@media (prefers-color-scheme: dark) {
+	.essay-page .viz-key {
+		--viz-rose: #fb7185;
+		--viz-green: #34d399;
+	}
+}
+
+.essay-page .take .viz-btn {
+	border-color: var(--ink);
+	background: none;
+	font-family: var(--font-ui);
+	font-weight: 600;
+	color: var(--ink);
+}
+
+.essay-page .take .viz-btn:hover {
+	border-color: var(--rust);
+	background: var(--rust);
+	color: var(--rust-ink);
+}
+
+@media (max-width: 599px) {
+	.essay-page .prose {
+		font-size: 1.125rem;
+	}
+}
