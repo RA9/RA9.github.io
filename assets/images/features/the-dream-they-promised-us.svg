@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img"><title>A graduation cap with a straight dashed line to a house, and below it the real path winding and looping along the ground.</title><style>
+svg{--ill-bg:#ebe2d1;--ill-ground:#ddd1bb;--paper:#f6f1e7;--ink:#1f1b16;--muted:#6b6155;--rule:#d9cfbd;--accent:#b0421c;--accent-ink:#fbf6ee;--accent-soft:#eccfb9}
+@media (prefers-color-scheme:dark){svg{--ill-bg:#26211b;--ill-ground:#2f2922;--paper:#1a1713;--ink:#f1e9dc;--muted:#a89d8d;--rule:#3a332b;--accent:#e8875e;--accent-ink:#1a1713;--accent-soft:#5a3524}}
+.i-bg{fill:var(--ill-bg)}.i-ground{fill:var(--ill-ground)}.i-paper{fill:var(--paper)}.i-ink{fill:var(--ink)}.i-acc{fill:var(--accent)}.i-soft{fill:var(--accent-soft)}.i-muted{fill:var(--muted)}
+.i-stroke{stroke:var(--ink);fill:none}.i-stroke-acc{stroke:var(--accent);fill:none}.i-grid{stroke:var(--rule);stroke-width:1}
+.k{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.ks{stroke:var(--ink)}
+</style><rect class="i-bg" width="1200" height="800"/>
+<circle class="i-soft" cx="980" cy="200" r="110"/>
+<rect class="i-ground" x="0" y="660" width="1200" height="140"/>
+<line x1="0" y1="660" x2="1200" y2="660" class="i-stroke" stroke-width="3"/>
+<path d="M260 420 L900 250" class="i-stroke" stroke-width="4" stroke-dasharray="14 12" stroke-linecap="round"/>
+<path d="M260 470 C330 620 380 360 450 560 S560 700 610 520 S720 690 790 600 S880 560 940 620" class="i-stroke-acc" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(180 440)">
+  <path class="i-ink" d="M0 -80 L110 -42 L0 -4 L-110 -42Z"/>
+  <path class="i-ink" d="M-62 -24 V18 Q0 52 62 18 V-24 L0 -2Z"/>
+  <path d="M98 -40 V30" class="i-stroke-acc" stroke-width="5"/><circle class="i-acc" cx="98" cy="36" r="10"/>
+</g>
+<g transform="translate(960 240)">
+  <path class="i-acc k" d="M-80 0 L0 -70 L80 0Z"/>
+  <rect class="i-paper k" x="-62" y="0" width="124" height="100"/>
+  <rect class="i-ink" x="-16" y="44" width="32" height="56" rx="4"/>
+  <rect class="i-soft k" x="-48" y="18" width="24" height="24"/>
+  <rect class="i-soft k" x="24" y="18" width="24" height="24"/>
+</g>
+
+</svg>

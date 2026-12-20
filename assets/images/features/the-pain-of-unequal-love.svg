@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img"><title>A balance scale tipped low under a pile of hearts on one side, with a single small heart on the other.</title><style>
+svg{--ill-bg:#ebe2d1;--ill-ground:#ddd1bb;--paper:#f6f1e7;--ink:#1f1b16;--muted:#6b6155;--rule:#d9cfbd;--accent:#b0421c;--accent-ink:#fbf6ee;--accent-soft:#eccfb9}
+@media (prefers-color-scheme:dark){svg{--ill-bg:#26211b;--ill-ground:#2f2922;--paper:#1a1713;--ink:#f1e9dc;--muted:#a89d8d;--rule:#3a332b;--accent:#e8875e;--accent-ink:#1a1713;--accent-soft:#5a3524}}
+.i-bg{fill:var(--ill-bg)}.i-ground{fill:var(--ill-ground)}.i-paper{fill:var(--paper)}.i-ink{fill:var(--ink)}.i-acc{fill:var(--accent)}.i-soft{fill:var(--accent-soft)}.i-muted{fill:var(--muted)}
+.i-stroke{stroke:var(--ink);fill:none}.i-stroke-acc{stroke:var(--accent);fill:none}.i-grid{stroke:var(--rule);stroke-width:1}
+.k{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.ks{stroke:var(--ink)}
+</style><rect class="i-bg" width="1200" height="800"/>
+<circle class="i-soft" cx="1030" cy="600" r="100" opacity=".8"/>
+<rect class="i-ground" x="0" y="700" width="1200" height="100"/>
+<line x1="0" y1="700" x2="1200" y2="700" class="i-stroke" stroke-width="3"/>
+<path class="i-ink" d="M530 700 L570 630 H630 L670 700Z"/>
+<rect class="i-ink" x="589" y="190" width="22" height="450"/>
+<line x1="249" y1="271" x2="951" y2="109" class="i-stroke" stroke-width="14" stroke-linecap="round"/>
+<circle class="i-acc k" cx="600" cy="190" r="20"/>
+<path d="M249 271 L99 571 M249 271 L399 571" class="i-stroke" stroke-width="3"/><path class="i-paper k" d="M79 571 H419 Q249 661 79 571Z"/><path class="i-acc k" d="M24 42 C24 42 2 28 2 15 A11 11 0 0 1 24 10 A11 11 0 0 1 46 15 C46 28 24 42 24 42 Z" transform="translate(98.8 486.8) scale(2.1)"/><path class="i-soft k" d="M24 42 C24 42 2 28 2 15 A11 11 0 0 1 24 10 A11 11 0 0 1 46 15 C46 28 24 42 24 42 Z" transform="translate(198.8 486.8) scale(2.1)"/><path class="i-acc k" d="M24 42 C24 42 2 28 2 15 A11 11 0 0 1 24 10 A11 11 0 0 1 46 15 C46 28 24 42 24 42 Z" transform="translate(298.8 486.8) scale(2.1)"/><path class="i-soft k" d="M24 42 C24 42 2 28 2 15 A11 11 0 0 1 24 10 A11 11 0 0 1 46 15 C46 28 24 42 24 42 Z" transform="translate(148.8 414.8) scale(2.1)"/><path class="i-acc k" d="M24 42 C24 42 2 28 2 15 A11 11 0 0 1 24 10 A11 11 0 0 1 46 15 C46 28 24 42 24 42 Z" transform="translate(248.8 414.8) scale(2.1)"/><path class="i-soft k" d="M24 42 C24 42 2 28 2 15 A11 11 0 0 1 24 10 A11 11 0 0 1 46 15 C46 28 24 42 24 42 Z" transform="translate(198.8 342.8) scale(2.1)"/><path d="M951 109 L801 349 M951 109 L1101 349" class="i-stroke" stroke-width="3"/><path class="i-paper k" d="M781 349 H1121 Q951 439 781 349Z"/><path class="i-paper k" d="M24 42 C24 42 2 28 2 15 A11 11 0 0 1 24 10 A11 11 0 0 1 46 15 C46 28 24 42 24 42 Z" transform="translate(919.6 298.4) scale(1.3)"/>
+</svg>

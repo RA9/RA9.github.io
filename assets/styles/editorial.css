@@ -32,7 +32,7 @@
 	--slate-500: var(--ink-muted);
 	--slate-700: var(--rule);
 
-	--font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+	--font-heading: "Newsreader", Georgia, "Times New Roman", serif;
 	--font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
 	--font-ui: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	--font-mono: var(--font-ui);
@@ -129,7 +129,6 @@
 	font-weight: 400;
 	line-height: 1.06;
 	letter-spacing: -0.02em;
-	font-variation-settings: "opsz" 144;
 }
 
 .essay-page .article__lede {
@@ -230,7 +229,6 @@
 	line-height: 1.12;
 	letter-spacing: -0.015em;
 	margin-bottom: var(--sp-5);
-	font-variation-settings: "opsz" 144;
 }
 
 .essay-page .prose h2::before {
@@ -253,7 +251,6 @@
 	font-size: 4.4em;
 	line-height: 0.8;
 	color: var(--rust);
-	font-variation-settings: "opsz" 144;
 }
 
 .essay-page .prose strong {
@@ -465,7 +462,6 @@
 	font-size: clamp(2rem, 4.4vw, 3rem);
 	font-weight: 400;
 	letter-spacing: -0.02em;
-	font-variation-settings: "opsz" 144;
 }
 
 .editorial .btn {
@@ -524,7 +520,6 @@
 	font-weight: 400;
 	line-height: 1.1;
 	letter-spacing: -0.02em;
-	font-variation-settings: "opsz" 144;
 }
 
 .editorial .blog-posts .post-card:hover h3 {
@@ -596,7 +591,6 @@
 	font-weight: 400;
 	line-height: 1.02;
 	letter-spacing: -0.025em;
-	font-variation-settings: "opsz" 144;
 }
 
 .editorial .hero__title em {
@@ -713,7 +707,6 @@
 	font-size: clamp(1.625rem, 2.8vw, 2rem);
 	font-weight: 400;
 	letter-spacing: -0.02em;
-	font-variation-settings: "opsz" 144;
 }
 
 .editorial .work-card:hover h3 {
@@ -759,7 +752,6 @@
 	font-weight: 400;
 	line-height: 1.08;
 	letter-spacing: -0.02em;
-	font-variation-settings: "opsz" 144;
 }
 
 .editorial .home-split h2 em {
@@ -796,7 +788,6 @@
 	font-weight: 400;
 	line-height: 1.02;
 	letter-spacing: -0.025em;
-	font-variation-settings: "opsz" 144;
 }
 
 .editorial .blog-hero h1 em {
@@ -832,4 +823,69 @@
 	content: "·";
 	font-style: normal;
 	color: var(--rust);
+}
+
+/* ============================================
+   Feature illustrations
+   ============================================ */
+.editorial .feature {
+	max-width: 900px;
+	margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+}
+
+.editorial .feature img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: var(--r-md);
+	background: var(--paper-2);
+}
+
+/* Thumbnail on each post row: right column on wide screens, on top on phones */
+.editorial .blog-posts .post-card {
+	grid-template-columns: auto minmax(0, 1fr) minmax(0, 300px);
+}
+
+.editorial .post-card__img {
+	grid-column: 3;
+	grid-row: 1;
+	align-self: center;
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	border-radius: var(--r-md);
+	background: var(--paper-2);
+	transition: transform var(--dur-base) var(--ease-out);
+}
+
+.editorial .post-card:hover .post-card__img {
+	transform: scale(1.02);
+}
+
+@media (max-width: 719px) {
+	.editorial .blog-posts .post-card {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.editorial .post-card__img {
+		grid-column: 1 / -1;
+		margin-bottom: var(--sp-5);
+	}
+
+	.editorial .post-card__number {
+		grid-row: 2;
+	}
+
+	.editorial .post-card__body {
+		grid-row: 2;
+	}
+
+	.editorial .feature img {
+		aspect-ratio: 3 / 2;
+		border-radius: 0;
+	}
+
+	.editorial .feature {
+		margin-inline: calc(var(--sp-6) * -1);
+	}
 }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img"><title>A taxi seen from behind, driving down an empty road toward a low sun.</title><style>
+svg{--ill-bg:#ebe2d1;--ill-ground:#ddd1bb;--paper:#f6f1e7;--ink:#1f1b16;--muted:#6b6155;--rule:#d9cfbd;--accent:#b0421c;--accent-ink:#fbf6ee;--accent-soft:#eccfb9}
+@media (prefers-color-scheme:dark){svg{--ill-bg:#26211b;--ill-ground:#2f2922;--paper:#1a1713;--ink:#f1e9dc;--muted:#a89d8d;--rule:#3a332b;--accent:#e8875e;--accent-ink:#1a1713;--accent-soft:#5a3524}}
+.i-bg{fill:var(--ill-bg)}.i-ground{fill:var(--ill-ground)}.i-paper{fill:var(--paper)}.i-ink{fill:var(--ink)}.i-acc{fill:var(--accent)}.i-soft{fill:var(--accent-soft)}.i-muted{fill:var(--muted)}
+.i-stroke{stroke:var(--ink);fill:none}.i-stroke-acc{stroke:var(--accent);fill:none}.i-grid{stroke:var(--rule);stroke-width:1}
+.k{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.ks{stroke:var(--ink)}
+</style><rect class="i-bg" width="1200" height="800"/><g transform="scale(2)">
+    
+    <circle class="i-soft" cx="400" cy="250" r="78"/>
+    <rect class="i-ground" x="0" y="250" width="600" height="150"/>
+    <line x1="0" y1="250" x2="600" y2="250" style="stroke:var(--ink)" stroke-width="2"/>
+    <polygon class="i-ink" points="282,250 318,250 520,400 80,400" opacity="0.88"/>
+    <line x1="300" y1="256" x2="300" y2="400" style="stroke:var(--paper)" stroke-width="4" stroke-dasharray="14 16"/>
+    <path d="M160 120 q8 -8 16 0 q8 -8 16 0" class="i-stroke" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M200 92 q6 -6 12 0 q6 -6 12 0" class="i-stroke" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(300 330)">
+        <rect class="i-ink" x="-56" y="22" width="20" height="22" rx="4"/>
+        <rect class="i-ink" x="36" y="22" width="20" height="22" rx="4"/>
+        <path class="i-acc" d="M-44 -30 L-30 -58 H30 L44 -30z" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+        <path class="i-ink" d="M-34 -32 L-24 -52 H24 L34 -32z" opacity="0.85"/>
+        <rect class="i-acc" x="-64" y="-32" width="128" height="58" rx="12" style="stroke:var(--ink)" stroke-width="3"/>
+        <rect class="i-paper" x="-18" y="-76" width="36" height="16" rx="3" style="stroke:var(--ink)" stroke-width="2.5"/>
+        <text x="0" y="-64" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="600" style="fill:var(--ink)">TAXI</text>
+        <rect class="i-soft" x="-54" y="-16" width="20" height="10" rx="3" style="stroke:var(--ink)" stroke-width="2"/>
+        <rect class="i-soft" x="34" y="-16" width="20" height="10" rx="3" style="stroke:var(--ink)" stroke-width="2"/>
+        <rect class="i-paper" x="-20" y="4" width="40" height="12" rx="2" style="stroke:var(--ink)" stroke-width="2"/>
+    </g>
+</g></svg>
