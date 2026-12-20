@@ -6,7 +6,14 @@
         <atom:link href="https://ra9.github.io/feed.xml" rel="self" type="application/rss+xml" />
         <description>Essays and notes on software, teaching, and building a life on your own terms.</description>
         <language>en</language>
-        <lastBuildDate>Thu, 15 Oct 2026 08:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 20 Dec 2026 08:00:00 GMT</lastBuildDate>
+        <item>
+            <title>Mistaken Identity: The Problems We Have Normalised</title>
+            <link>https://ra9.github.io/blog/mistaken-identity.html</link>
+            <guid isPermaLink="true">https://ra9.github.io/blog/mistaken-identity.html</guid>
+            <pubDate>Sun, 20 Dec 2026 08:00:00 GMT</pubDate>
+            <description>Part one of a series on the problems Liberia has normalised: graduates in the wrong jobs, people desperate for any work, and positions filled without the preparation to perform.</description>
+        </item>
         <item>
             <title>Lose Yourself: The Courage to Risk Everything</title>
             <link>https://ra9.github.io/blog/lose-yourself.html</link>

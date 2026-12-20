@@ -1,0 +1,732 @@
+/* ============================================
+   Essay figures: animated, interactive SVG explainers.
+   Shared by the essays in a series; load after styles.css.
+   Rose marks a problem, green marks a fix.
+   ============================================ */
+
+:root {
+	--viz-rose: #fb7185;
+	--viz-green: #34d399;
+	--viz-amber: #fbbf24;
+	--viz-blue: #60a5fa;
+	--viz-violet: #c084fc;
+}
+
+/* --- Series strip under the lede --- */
+.series {
+	margin-top: var(--sp-6);
+}
+
+.series__label {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.series__parts {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--sp-2);
+	margin-top: var(--sp-3);
+	padding: 0;
+	list-style: none;
+}
+
+.series__parts li {
+	padding-top: var(--sp-2);
+	border-top: 3px solid var(--slate-700);
+	font-size: 0.75rem;
+	line-height: 1.35;
+	color: var(--color-muted);
+}
+
+.series__parts li[aria-current] {
+	border-color: var(--color-accent);
+	color: var(--slate-200);
+}
+
+.series__parts span {
+	display: block;
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	letter-spacing: 0.12em;
+}
+
+/* --- Legend for the colour language --- */
+.viz-key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sp-2) var(--sp-5);
+	margin-bottom: var(--sp-8);
+	padding: var(--sp-3) var(--sp-4);
+	border: 1px dashed var(--color-border);
+	border-radius: var(--r-md);
+	font-size: 0.8125rem;
+	color: var(--color-muted);
+}
+
+.viz-key span {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--sp-2);
+}
+
+.viz-key i {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+/* --- Figure frame --- */
+.viz {
+	margin: var(--sp-10) 0;
+	border: 1px solid var(--color-border);
+	border-radius: var(--r-md);
+	background: linear-gradient(
+		180deg,
+		rgba(17, 24, 39, 0.8),
+		rgba(11, 17, 32, 0.95)
+	);
+	overflow: hidden;
+}
+
+/* Bleed to the screen edge on phones: every pixel of width helps the drawing */
+@media (max-width: 599px) {
+	.viz {
+		margin-inline: calc(var(--sp-6) * -1);
+		border-radius: 0;
+		border-inline: 0;
+	}
+}
+
+.viz__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sp-2) var(--sp-3);
+	padding: var(--sp-4) var(--sp-5) 0;
+}
+
+.viz__tag {
+	padding: 2px 8px;
+	border: 1px solid currentColor;
+	border-radius: var(--r-full);
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.viz__tag--problem {
+	color: var(--viz-rose);
+}
+
+.viz__tag--fix {
+	color: var(--viz-green);
+}
+
+.viz__title {
+	font-family: var(--font-heading);
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--color-heading);
+}
+
+.viz__stage {
+	padding: var(--sp-4) var(--sp-4) var(--sp-2);
+}
+
+.viz__stage svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.viz__controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sp-2);
+	padding: 0 var(--sp-5) var(--sp-4);
+}
+
+.viz__controls--split {
+	justify-content: space-between;
+}
+
+.viz-seg {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: var(--sp-2);
+}
+
+.viz-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--sp-2);
+	padding: 0.5rem 0.9rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--r-full);
+	background: rgba(255, 255, 255, 0.03);
+	font: 500 0.8125rem/1.2 var(--font-body);
+	color: var(--slate-300);
+	cursor: pointer;
+	transition:
+		border-color var(--dur-fast) ease,
+		background var(--dur-fast) ease,
+		color var(--dur-fast) ease;
+}
+
+.viz-btn:hover {
+	border-color: rgba(129, 140, 248, 0.6);
+	color: var(--white);
+}
+
+.viz-btn:focus-visible,
+.viz-range input:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+.viz-btn[aria-pressed="true"] {
+	border-color: var(--color-accent);
+	background: rgba(129, 140, 248, 0.14);
+	color: var(--white);
+}
+
+.viz-btn--problem[aria-pressed="true"] {
+	border-color: var(--viz-rose);
+	background: rgba(251, 113, 133, 0.12);
+	color: var(--viz-rose);
+}
+
+.viz-btn--fix[aria-pressed="true"] {
+	border-color: var(--viz-green);
+	background: rgba(52, 211, 153, 0.12);
+	color: var(--viz-green);
+}
+
+.viz-btn--quiet {
+	border-color: transparent;
+	background: none;
+	color: var(--color-muted);
+}
+
+.viz-range {
+	display: flex;
+	flex: 1 1 260px;
+	align-items: center;
+	gap: var(--sp-3);
+	font-size: 0.8125rem;
+	color: var(--slate-300);
+}
+
+.viz-range input {
+	flex: 1;
+	accent-color: var(--color-accent);
+}
+
+.viz__readout {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sp-2) var(--sp-6);
+	margin: 0;
+	padding: 0 var(--sp-5) var(--sp-4);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.04em;
+	color: var(--color-muted);
+}
+
+.prose .viz__readout {
+	margin-bottom: 0;
+}
+
+.viz__readout b {
+	font-weight: 500;
+	color: var(--slate-200);
+}
+
+.viz__readout .is-rose {
+	color: var(--viz-rose);
+}
+
+.viz__readout .is-green {
+	color: var(--viz-green);
+}
+
+.viz__legend i {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 6px;
+	border-radius: 2px;
+	vertical-align: -1px;
+}
+
+.viz figcaption {
+	padding: var(--sp-4) var(--sp-5);
+	border-top: 1px solid var(--color-border);
+	font-size: 0.875rem;
+	line-height: 1.6;
+	color: var(--color-muted);
+}
+
+.viz figcaption strong {
+	color: var(--slate-200);
+}
+
+/* --- SVG vocabulary --- */
+.viz svg text {
+	font-family: var(--font-body);
+	font-size: 16px;
+	fill: var(--slate-300);
+}
+
+.viz svg .t-h {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	fill: var(--slate-200);
+}
+
+.viz svg .t-s {
+	font-size: 14px;
+}
+
+.viz svg .t-mono {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	letter-spacing: 0.12em;
+	fill: var(--color-muted);
+}
+
+.viz svg .t-rose {
+	fill: var(--viz-rose);
+}
+
+.viz svg .t-green {
+	fill: var(--viz-green);
+}
+
+.viz svg .pill rect {
+	fill: var(--slate-800);
+	stroke: var(--slate-700);
+	stroke-width: 1.5;
+}
+
+.viz svg .person {
+	fill: var(--slate-300);
+}
+
+.viz svg .ground {
+	stroke: var(--slate-700);
+	stroke-width: 2;
+}
+
+.viz svg [data-fade] {
+	transition: opacity 0.5s ease;
+}
+
+/* Mode switches: each figure carries data-mode="problem" or "fix". */
+.viz [data-show="fix"] {
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+
+.viz[data-mode="fix"] [data-show="fix"] {
+	opacity: 1;
+}
+
+.viz [data-show="problem"] {
+	transition: opacity 0.5s ease;
+}
+
+.viz[data-mode="fix"] [data-show="problem"] {
+	opacity: 0;
+}
+
+/* 1 · The excuse loop */
+.f-loop .loop-track {
+	fill: none;
+	stroke: var(--viz-rose);
+	stroke-width: 2.5;
+	stroke-dasharray: 2 8;
+	stroke-linecap: round;
+	transition: opacity 0.5s ease;
+}
+
+.f-loop .chev {
+	fill: var(--viz-rose);
+	transition: opacity 0.5s ease;
+}
+
+.f-loop[data-mode="fix"] .loop-track,
+.f-loop[data-mode="fix"] .chev,
+.f-loop[data-mode="fix"] .loop-side {
+	opacity: 0.18;
+}
+
+.f-loop .fix-track {
+	fill: none;
+	stroke: var(--viz-green);
+	stroke-width: 3;
+	stroke-dasharray: 6 6;
+}
+
+.f-loop .root-ring {
+	fill: rgba(251, 113, 133, 0.06);
+	stroke: var(--slate-500);
+	stroke-width: 1.5;
+	stroke-dasharray: 4 5;
+	transition:
+		fill 0.4s ease,
+		stroke 0.4s ease;
+}
+
+.f-loop .root.is-hit .root-ring {
+	fill: rgba(52, 211, 153, 0.2);
+	stroke: var(--viz-green);
+	stroke-dasharray: none;
+}
+
+.f-loop .fix-node rect {
+	transition:
+		stroke 0.4s ease,
+		fill 0.4s ease;
+}
+
+.f-loop[data-mode="fix"] .fix-node rect {
+	fill: rgba(52, 211, 153, 0.12);
+	stroke: var(--viz-green);
+}
+
+.f-loop .runner {
+	fill: var(--white);
+	filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+}
+
+/* 2 · Degrees that do not reach their field */
+.f-degree .lane {
+	stroke: var(--slate-700);
+	stroke-width: 1.5;
+	stroke-dasharray: 3 6;
+}
+
+.f-degree .gate {
+	fill: var(--viz-rose);
+	transform-box: fill-box;
+	transform-origin: 50% 0;
+	transition:
+		transform 0.6s var(--ease-out),
+		fill 0.4s ease;
+}
+
+.f-degree[data-mode="fix"] .gate {
+	fill: var(--viz-green);
+	transform: scaleY(0.12);
+}
+
+.f-degree .door rect {
+	fill: var(--slate-800);
+	stroke-width: 2;
+	transition: fill 0.25s ease;
+}
+
+.f-degree .door.is-lit rect {
+	fill: rgba(129, 140, 248, 0.28);
+}
+
+.f-degree .sink {
+	fill: rgba(251, 113, 133, 0.08);
+	stroke: var(--viz-rose);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 5;
+}
+
+/* 3 · The waiting bench */
+.f-wait .meter-fill {
+	fill: var(--viz-rose);
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sp-2);
+	padding: 0 var(--sp-5) var(--sp-3);
+}
+
+.chips__label {
+	min-width: 5.5rem;
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.chip {
+	padding: 0.2rem 0.6rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--r-full);
+	font-size: 0.75rem;
+	color: var(--slate-300);
+	transition:
+		opacity 0.3s ease,
+		border-color 0.3s ease,
+		color 0.3s ease;
+}
+
+.chip.is-off {
+	opacity: 0.18;
+}
+
+.chip--trained {
+	border-color: rgba(129, 140, 248, 0.6);
+	color: var(--color-accent);
+}
+
+.chip--any.is-on {
+	border-color: var(--viz-rose);
+	color: var(--viz-rose);
+}
+
+/* 4 · Willing vs ready */
+.f-ready .has {
+	fill: var(--color-accent);
+}
+
+.f-ready .gap {
+	fill: url(#f4-hatch);
+	stroke: var(--viz-rose);
+	stroke-width: 1;
+}
+
+.f-ready .need {
+	stroke: var(--white);
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+
+.f-ready .track {
+	fill: var(--slate-800);
+}
+
+.viz__verdict {
+	margin: 0;
+	padding: 0 var(--sp-5) var(--sp-4);
+	font-family: var(--font-heading);
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.prose .viz__verdict {
+	margin-bottom: 0;
+}
+
+.viz__verdict.is-rose {
+	color: var(--viz-rose);
+}
+
+.viz__verdict.is-green {
+	color: var(--viz-green);
+}
+
+/* 5 · Matching people to opportunities */
+.f-match .link {
+	fill: none;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+}
+
+.f-match .link--bad {
+	stroke: var(--viz-rose);
+}
+
+.f-match .link--good {
+	stroke: var(--viz-green);
+}
+
+.f-match .hub-ring {
+	fill: #1c1424;
+	stroke: var(--viz-rose);
+	stroke-width: 1.5;
+	stroke-dasharray: 4 5;
+	transition:
+		fill 0.4s ease,
+		stroke 0.4s ease;
+}
+
+.f-match[data-mode="fix"] .hub-ring {
+	fill: #0f2a26;
+	stroke: var(--viz-green);
+	stroke-dasharray: none;
+}
+
+.f-match .pill.is-idle {
+	opacity: 0.4;
+}
+
+.f-match .pill {
+	transition: opacity 0.4s ease;
+}
+
+/* 6 · The urgent-problem race */
+.f-race .track {
+	fill: var(--slate-800);
+}
+
+.f-race .seg--train {
+	fill: var(--viz-amber);
+}
+
+.f-race .seg--seat {
+	fill: rgba(129, 140, 248, 0.55);
+}
+
+.f-race .seg--open {
+	fill: var(--viz-rose);
+}
+
+.f-race .seg--solved {
+	fill: var(--viz-green);
+}
+
+.f-race .alarm {
+	stroke: var(--viz-rose);
+	stroke-width: 2;
+	stroke-dasharray: 4 5;
+}
+
+.f-race .cursor {
+	stroke: var(--white);
+	stroke-width: 1.5;
+}
+
+/* 7 · Opportunity vs position */
+.f-ladder .block {
+	fill: var(--slate-800);
+	stroke: var(--slate-700);
+	stroke-width: 1.5;
+}
+
+.f-ladder .block--step {
+	fill: rgba(52, 211, 153, 0.1);
+	stroke: rgba(52, 211, 153, 0.5);
+}
+
+.f-ladder .chair {
+	fill: none;
+	stroke: var(--slate-300);
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* 8 · Years in office */
+.f-tenure .axis {
+	stroke: var(--slate-700);
+	stroke-width: 1.5;
+}
+
+.f-tenure .salary {
+	fill: none;
+	stroke: var(--color-accent);
+	stroke-width: 3;
+}
+
+.f-tenure .salary-area {
+	fill: rgba(129, 140, 248, 0.12);
+}
+
+.f-tenure .results {
+	fill: none;
+	stroke: var(--viz-rose);
+	stroke-width: 3;
+	transition: stroke 0.4s ease;
+}
+
+.f-tenure[data-mode="fix"] .results {
+	stroke: var(--viz-green);
+}
+
+.f-tenure .review {
+	stroke: var(--viz-green);
+	stroke-width: 1;
+	stroke-dasharray: 3 5;
+}
+
+.f-tenure .milestone {
+	fill: var(--viz-green);
+}
+
+/* 9 · The scale */
+.f-scale .beam {
+	stroke: var(--slate-300);
+	stroke-width: 6;
+	stroke-linecap: round;
+}
+
+.f-scale .stand {
+	fill: var(--slate-700);
+}
+
+.f-scale .pan-dish {
+	fill: var(--slate-800);
+	stroke: var(--slate-500);
+	stroke-width: 1.5;
+}
+
+.f-scale .pan-string {
+	stroke: var(--slate-500);
+	stroke-width: 1.5;
+}
+
+.f-scale .weight--open {
+	fill: var(--color-accent);
+}
+
+.f-scale .weight--bar {
+	fill: var(--viz-amber);
+}
+
+.take {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sp-4);
+	margin-top: var(--sp-6);
+}
+
+/* Phones: keep drawing text readable (≈13px) by letting wide drawings
+   scroll sideways instead of shrinking below a legible size. */
+@media (max-width: 559px) {
+	.viz__stage {
+		padding-inline: var(--sp-3);
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: thin;
+	}
+
+	.viz__stage svg {
+		min-width: 520px;
+	}
+
+	.viz__stage::after {
+		content: "Swipe to see the whole picture →";
+		display: block;
+		position: sticky;
+		left: 0;
+		padding-top: var(--sp-2);
+		font-family: var(--font-mono);
+		font-size: 0.625rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+}
