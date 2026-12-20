@@ -730,3 +730,298 @@
 		color: var(--color-muted);
 	}
 }
+
+/* --- Series strip links --- */
+.series__parts a {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+	transition: color var(--dur-fast) ease;
+}
+
+.series__parts a:hover {
+	color: var(--color-accent);
+}
+
+.viz__source {
+	margin-top: var(--sp-2);
+	font-size: 0.75rem;
+	color: var(--color-muted);
+}
+
+/* ============ Part 2 · The Imposter ============ */
+
+/* 1 · Titles and what is behind them (modes: see, problem, fix) */
+.f-mask .badge rect {
+	fill: var(--slate-800);
+	stroke: var(--color-accent);
+	stroke-width: 1.5;
+	transition: stroke 0.4s ease;
+}
+
+.f-mask[data-mode="problem"] .badge {
+	opacity: 0.35;
+}
+
+.f-mask[data-mode="fix"] .badge rect {
+	stroke: var(--viz-green);
+}
+
+.f-mask .badge {
+	transition: opacity 0.4s ease;
+}
+
+.f-mask .badge-check {
+	fill: var(--viz-green);
+	opacity: 0;
+	transition: opacity 0.4s ease;
+}
+
+.f-mask[data-mode="fix"] .badge-check {
+	opacity: 1;
+}
+
+.f-mask .glow {
+	transition: opacity 0.5s ease;
+}
+
+.f-mask[data-mode="problem"] .glow {
+	opacity: 0.15;
+}
+
+.f-mask .meter,
+.f-mask .meter-label {
+	opacity: 0;
+	transition: opacity 0.4s ease;
+}
+
+.f-mask[data-mode="problem"] .meter,
+.f-mask[data-mode="fix"] .meter,
+.f-mask[data-mode="problem"] .meter-label--problem,
+.f-mask[data-mode="fix"] .meter-label--fix {
+	opacity: 1;
+}
+
+.f-mask .meter-fill {
+	fill: var(--viz-rose);
+	transition: fill 0.4s ease;
+}
+
+.f-mask[data-mode="fix"] .meter-fill {
+	fill: var(--viz-green);
+}
+
+/* 2 · Familiarity mistaken for expertise */
+.f-plateau .familiar {
+	fill: none;
+	stroke: var(--viz-amber);
+	stroke-width: 3;
+}
+
+.f-plateau .expert {
+	fill: none;
+	stroke: var(--viz-rose);
+	stroke-width: 3;
+	transition: stroke 0.4s ease;
+}
+
+.f-plateau[data-mode="fix"] .expert {
+	stroke: var(--viz-green);
+}
+
+.f-plateau .gap-area {
+	fill: url(#p2-hatch);
+	opacity: 0.6;
+	transition: opacity 0.4s ease;
+}
+
+.f-plateau[data-mode="fix"] .gap-area {
+	opacity: 0.12;
+}
+
+/* 3 · The false peak */
+.f-peak .cloud {
+	fill: #334155;
+	transition:
+		transform 1.4s var(--ease-out),
+		opacity 1.2s ease;
+}
+
+.f-peak[data-mode="fix"] .cloud {
+	opacity: 0;
+	transform: translateX(160px);
+}
+
+.f-peak .trail {
+	fill: none;
+	stroke: var(--viz-green);
+	stroke-width: 2;
+	stroke-dasharray: 4 6;
+}
+
+/* 4 · Two ways in */
+.f-doors .stage rect {
+	fill: var(--slate-800);
+	stroke: var(--slate-700);
+	stroke-width: 1.5;
+}
+
+.f-doors .lane {
+	stroke: var(--slate-700);
+	stroke-width: 1.5;
+	stroke-dasharray: 3 6;
+	fill: none;
+}
+
+.f-doors .lane--side {
+	stroke: rgba(251, 191, 36, 0.5);
+	transition: opacity 0.4s ease;
+}
+
+.f-doors[data-mode="fix"] .lane--side {
+	opacity: 0.2;
+}
+
+.f-doors .seat {
+	fill: var(--slate-800);
+	stroke: var(--slate-500);
+	stroke-width: 2;
+	transition:
+		fill 0.3s ease,
+		stroke 0.3s ease;
+}
+
+.f-doors .seat.is-amber {
+	fill: rgba(251, 191, 36, 0.18);
+	stroke: var(--viz-amber);
+}
+
+.f-doors .seat.is-green {
+	fill: rgba(52, 211, 153, 0.18);
+	stroke: var(--viz-green);
+}
+
+/* 5 · The audit */
+.f-audit .hire {
+	fill: var(--viz-rose);
+	transition: fill 0.6s ease;
+}
+
+.f-audit[data-mode="fix"] .hire {
+	fill: var(--viz-green);
+}
+
+.checklist {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: var(--sp-2);
+	margin: 0;
+	padding: 0 var(--sp-5) var(--sp-4);
+	list-style: none;
+	font-size: 0.8125rem;
+}
+
+.prose .checklist {
+	margin-bottom: 0;
+}
+
+.checklist li {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-2);
+	padding: var(--sp-2) var(--sp-3);
+	border: 1px solid rgba(251, 113, 133, 0.4);
+	border-radius: var(--r-sm);
+	color: var(--slate-300);
+	transition: border-color 0.4s ease;
+}
+
+.checklist li::before {
+	content: "✕";
+	font-weight: 600;
+	color: var(--viz-rose);
+}
+
+.f-audit[data-mode="fix"] .checklist li {
+	border-color: rgba(52, 211, 153, 0.4);
+}
+
+.f-audit[data-mode="fix"] .checklist li::before {
+	content: "✓";
+	color: var(--viz-green);
+}
+
+/* 6 · What the system rewards */
+.f-incentive .track {
+	fill: var(--slate-800);
+}
+
+/* 7 · The mirror */
+.f-mirror .post {
+	stroke: var(--slate-500);
+	stroke-width: 4;
+	stroke-linecap: round;
+}
+
+.f-mirror .crossbar {
+	stroke-width: 5;
+	stroke-linecap: round;
+	transition: stroke 0.4s ease;
+}
+
+.f-mirror .crossbar--high {
+	stroke: var(--viz-amber);
+}
+
+.f-mirror .crossbar--low {
+	stroke: var(--viz-rose);
+}
+
+.f-mirror[data-mode="fix"] .crossbar {
+	stroke: var(--viz-green);
+}
+
+.f-mirror .bubble-box {
+	fill: var(--slate-800);
+	stroke: var(--slate-700);
+	stroke-width: 1.5;
+}
+
+/* 8 · Student vs imposter */
+.f-shield .shield {
+	fill: rgba(251, 113, 133, 0.08);
+	stroke: var(--viz-rose);
+	stroke-width: 3;
+}
+
+.f-shield .grow-track {
+	fill: var(--slate-800);
+}
+
+/* 9 · The pointing finger */
+.f-finger .hand {
+	fill: var(--slate-300);
+	stroke: var(--midnight);
+	stroke-width: 2;
+}
+
+.f-finger .hand--back {
+	transition: fill 0.4s ease;
+}
+
+.f-finger[data-mode="fix"] .hand--back {
+	fill: var(--viz-green);
+}
+
+.f-finger .back-arrow {
+	fill: none;
+	stroke: var(--viz-green);
+	stroke-width: 2.5;
+	stroke-dasharray: 5 6;
+}
+
+.f-finger .target {
+	fill: rgba(251, 113, 133, 0.1);
+	stroke: var(--viz-rose);
+	stroke-width: 1.5;
+}
